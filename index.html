@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="description" content="رِواء — مساحة عربية آمنة لتنظيم الوصفات الطبية واستخراج نصها للمراجعة.">
+  <title>رِواء | اقرأ وصفتك بوضوح</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#172b29;--muted:#75817d;--green:#147d68;--green-dark:#0c6151;--mint:#e8f4ef;--line:#e7ece8;--paper:#fff;--bg:#f6f8f6;--amber:#9a651b;--amber-bg:#fff7e8;--shadow:0 12px 40px rgba(28,57,47,.07);font-family:'IBM Plex Sans Arabic','DM Sans',sans-serif;color:var(--ink);font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:var(--bg);min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 30px}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}.brand-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:var(--green);color:white}.brand-mark svg{width:23px}.brand-name{font-weight:700;font-size:20px;letter-spacing:-.4px}.brand-sub{font-size:11px;color:var(--muted);margin-top:-2px}.nav{display:flex;gap:30px;align-items:center;font-size:13px;color:#53615d}.nav a{color:inherit;text-decoration:none}.nav a:hover{color:var(--green)}.profile{border:1px solid var(--line);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;background:white;color:var(--green);font-weight:700}.intro{padding:42px 0 25px;display:flex;justify-content:space-between;align-items:flex-end;gap:22px}.eyebrow{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:600;font-size:12px;margin-bottom:12px}.eyebrow i{width:7px;height:7px;border-radius:50%;background:#56b395}.intro h1{font-size:34px;line-height:1.35;letter-spacing:-1.1px;margin:0 0 8px;font-weight:700}.intro p{font-size:14px;color:var(--muted);margin:0}.secure-label{font-size:12px;color:#62726c;display:flex;align-items:center;gap:8px;padding-bottom:6px;white-space:nowrap}.secure-label svg{color:var(--green)}.workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(310px,.7fr);gap:20px;align-items:stretch}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.upload-card{padding:22px}.card-heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:17px}.card-heading h2{font-size:16px;margin:0 0 4px}.card-heading p{font-size:12px;color:var(--muted);margin:0}.step-pill{font-size:11px;color:var(--green);background:var(--mint);padding:5px 10px;border-radius:20px}.dropzone{min-height:210px;border:1.5px dashed #cbd9d1;border-radius:13px;background:#fbfdfb;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:.2s}.dropzone.dragover{background:var(--mint);border-color:var(--green)}.upload-icon{width:48px;height:48px;background:var(--mint);color:var(--green);display:grid;place-items:center;border-radius:15px;margin-bottom:12px}.upload-icon svg{width:23px}.dropzone strong{font-size:14px;margin-bottom:5px}.dropzone p{font-size:12px;color:var(--muted);margin:0 0 14px}.button{border:0;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.button.primary{background:var(--green);color:white}.button.primary:hover{background:var(--green-dark);transform:translateY(-1px)}.button.secondary{color:var(--green);background:var(--mint)}.button.secondary:hover{background:#dcefe6}.button:disabled{opacity:.55;cursor:not-allowed;transform:none}.file-types{color:#87928d;font-size:10px;margin-top:12px}.selected-file{display:none;align-items:center;gap:12px;width:100%;max-width:380px;text-align:right}.selected-file img{width:57px;height:65px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.selected-file strong{font-size:12px;display:block;max-width:235px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.selected-file small{color:var(--muted);font-size:10px}.file-actions{display:flex;gap:7px;margin-top:9px}.text-button{border:0;background:none;color:var(--green);font-size:11px;padding:0}.scan-row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px}.scan-row p{font-size:10px;color:#78837e;margin:0;line-height:1.7}.scan-row p span{color:var(--green)}.result-card{padding:22px;display:flex;flex-direction:column}.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.result-head h2{font-size:16px;margin:0}.status{font-size:10px;color:#7a8580;background:#f1f3f1;padding:5px 9px;border-radius:20px}.status.ready{color:var(--green);background:var(--mint)}.result-hint{border-radius:10px;background:#f7f9f7;padding:12px;font-size:11px;line-height:1.8;color:#73807a;margin-bottom:12px}.result-hint strong{color:var(--ink)}textarea{width:100%;flex:1;min-height:145px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:13px;outline:none;color:var(--ink);font-size:12px;line-height:1.9;background:#fff}textarea:focus{border-color:#83b9a7;box-shadow:0 0 0 3px #e8f4ef}textarea::placeholder{color:#a7b0ab}.progress-wrap{display:none;margin:0 0 11px}.progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:5px}.progress-track{height:5px;background:#eaf0ec;border-radius:10px;overflow:hidden}.progress-bar{height:100%;width:0;background:var(--green);transition:width .2s}.result-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}.result-actions small{color:var(--muted);font-size:10px}.result-actions .button{padding:8px 12px}.notice{display:flex;gap:12px;align-items:flex-start;background:var(--amber-bg);border:1px solid #f2e7d0;border-radius:12px;padding:14px 16px;margin-top:18px;color:var(--amber)}.notice svg{flex:0 0 18px;margin-top:2px}.notice strong{font-size:12px;display:block;margin-bottom:3px}.notice p{font-size:11px;line-height:1.7;margin:0;color:#846a45}.below{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:20px 0 36px}.feature{display:flex;gap:12px;align-items:flex-start;padding:16px}.feature-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;background:var(--mint);color:var(--green);border-radius:10px}.feature-icon svg{width:18px}.feature h3{font-size:12px;margin:1px 0 4px}.feature p{font-size:10px;line-height:1.7;color:var(--muted);margin:0}.footer{border-top:1px solid var(--line);padding:17px 0 24px;display:flex;justify-content:space-between;gap:10px;color:#8b9690;font-size:10px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#17352f;color:#fff;padding:11px 17px;border-radius:10px;font-size:12px;transition:.25s;pointer-events:none;z-index:5}.toast.show{transform:translate(-50%,0);opacity:1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:820px){.shell{padding:0 20px}.workspace{grid-template-columns:1fr}.result-card{min-height:300px}.below{grid-template-columns:1fr}.feature{padding:13px}.nav{gap:16px}.intro h1{font-size:29px}}
+    @media(max-width:560px){.shell{padding:0 15px}.topbar{height:68px}.nav a{display:none}.brand-name{font-size:18px}.intro{padding:30px 0 20px;display:block}.intro h1{font-size:27px}.intro p{font-size:12px;line-height:1.8}.secure-label{margin-top:14px}.upload-card,.result-card{padding:17px}.dropzone{min-height:200px}.scan-row{align-items:flex-start;flex-direction:column}.scan-row .button{width:100%}.footer{flex-direction:column}.below{gap:10px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="رِواء — الصفحة الرئيسية">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span><span class="brand-name">رِواء</span><span class="brand-sub">رفيقك الصحي الرقمي</span></span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي"><a href="#reader">قارئ الوصفات</a><a href="#how">كيف يعمل</a><a href="#safety">الأمان</a></nav>
+      <div class="profile" aria-label="حساب الزائر">ز</div>
+    </header>
+
+    <main id="home">
+      <section class="intro" id="reader">
+        <div><div class="eyebrow"><i></i> رعايتك تبدأ بفهم أوضح</div><h1>اقرأ وصفتك<br>بكل وضوح.</h1><p>حوّل صورة الوصفة إلى نص عربي قابل للقراءة والمراجعة — بسهولة وخصوصية.</p></div>
+        <div class="secure-label"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 3 8 7 10 4-2 7-5.3 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> تتم معالجة الصورة على جهازك</div>
+      </section>
+
+      <section class="workspace" aria-label="قارئ الوصفات الطبية">
+        <article class="card upload-card">
+          <div class="card-heading"><div><h2>أضف صورة الوصفة</h2><p>صورة واضحة تساعد على استخراج نص أدق</p></div><span class="step-pill">الخطوة ١</span></div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="اختر صورة الوصفة أو اسحبها هنا">
+            <div class="upload-icon" id="uploadIcon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div id="uploadPrompt"><strong>اسحب صورة الوصفة وأفلتها هنا</strong><p>أو اختر صورة من جهازك للبدء</p><button class="button secondary" id="chooseButton" type="button">اختيار صورة</button><div class="file-types">JPG أو PNG أو WEBP · حتى 10 ميغابايت</div></div>
+            <div class="selected-file" id="selectedFile"><img id="preview" alt="معاينة صورة الوصفة"><div><strong id="fileName"></strong><small id="fileSize"></small><div class="file-actions"><button class="text-button" id="changeButton" type="button">تغيير الصورة</button><button class="text-button" id="removeButton" type="button">إزالة</button></div></div></div>
+          </div>
+          <input class="sr-only" type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
+          <div class="scan-row"><p><span>تُعالج الصورة محلياً</span> في متصفحك؛ لا نرفعها إلى خادم.<br>يتم تنزيل بيانات OCR العربية عند بدء القراءة.</p><button class="button primary" id="scanButton" type="button" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4M8 11h5m-2.5-2.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>استخراج النص</button></div>
+        </article>
+
+        <article class="card result-card">
+          <div class="result-head"><h2>النص المستخرج</h2><span class="status" id="status">بانتظار الصورة</span></div>
+          <div class="result-hint"><strong>راجع النص قبل الاعتماد عليه.</strong> قد يخطئ التعرّف في أسماء الأدوية أو الجرعات أو الكتابة اليدوية.</div>
+          <div class="progress-wrap" id="progressWrap"><div class="progress-label"><span id="progressLabel">جارٍ تجهيز قارئ النص...</span><span id="progressPercent">0%</span></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div>
+          <label class="sr-only" for="resultText">النص المستخرج من الوصفة</label><textarea id="resultText" placeholder="سيظهر النص المستخرج هنا. راجعه وقارنه بالصورة الأصلية، خصوصاً اسم الدواء والجرعة." spellcheck="false"></textarea>
+          <div class="result-actions"><small id="charCount">0 حرف</small><div style="display:flex;gap:7px"><button class="button secondary" id="copyButton" type="button">نسخ النص</button><button class="button primary" id="downloadButton" type="button">تنزيل النص</button></div></div>
+        </article>
+      </section>
+
+      <aside class="notice" id="safety" role="note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5m0 3h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13a2 2 0 0 0-3.4-.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>للمساعدة على القراءة فقط، وليس بديلاً عن المختص.</strong><p>هذه الأداة تستخرج النص آلياً ولا تفسّر الوصفة أو تؤكد سلامة الدواء والجرعة. تحقّق من جميع التفاصيل مع الطبيب أو الصيدلي قبل استخدام أي دواء. عند الشك، لا تتناول الدواء حتى تتأكد.</p></div></aside>
+
+      <section class="below" id="how" aria-label="مزايا رِواء">
+        <article class="card feature"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 3 8 7 10 4-2 7-5.3 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>خصوصيتك أولاً</h3><p>تتم معالجة صورة الوصفة داخل متصفحك، ولا تُحفظ في المنصة.</p></div></article>
+        <article class="card feature"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 12h8M8 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>عربي وإنجليزي</h3><p>استخراج نصوص مطبوعة باللغتين مع إمكانية تعديل النتيجة يدوياً.</p></div></article>
+        <article class="card feature"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18m9-9H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg></span><div><h3>خطو��ت بسيطة</h3><p>أضف الصورة، استخرج النص، ثم راجعه مع مختص الرعاية الصحية.</p></div></article>
+      </section>
+    </main>
+    <footer class="footer"><span>رِواء · رفيقك الصحي الرقمي</span><span>أداة قراءة مساعدة — لا تشخّص ولا تصف العلاج</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script>
+    (()=>{
+      const $=id=>document.getElementById(id);
+      const input=$('fileInput'), drop=$('dropzone'), text=$('resultText'), scan=$('scanButton');
+      let imageFile=null, imageUrl=null, worker=null, toastTimer;
+      function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+      function setStatus(message,ready=false){$('status').textContent=message;$('status').classList.toggle('ready',ready)}
+      function setFile(file){
+        if(!file)return;
+        if(!['image/jpeg','image/png','image/webp'].includes(file.type)){toast('يرجى اختيار صورة JPG أو PNG أو WEBP.');return}
+        if(file.size>10*1024*1024){toast('حجم الصورة يتجاوز الحد المسموح (10 ميغابايت).');return}
+        if(imageUrl)URL.revokeObjectURL(imageUrl);
+        imageFile=file;imageUrl=URL.createObjectURL(file);$('preview').src=imageUrl;$('fileName').textContent=file.name;$('fileSize').textContent=(file.size/1024/1024).toFixed(2)+' ميغابايت';
+        $('uploadPrompt').style.display='none';$('selectedFile').style.display='flex';scan.disabled=false;setStatus('الصورة جاهزة',true);
+      }
+      function clearFile(){if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=null;imageFile=null;input.value='';$('preview').removeAttribute('src');$('uploadPrompt').style.display='';$('selectedFile').style.display='none';scan.disabled=true;setStatus('بانتظار الصورة');}
+      $('chooseButton').addEventListener('click',e=>{e.stopPropagation();input.click()});$('changeButton').addEventListener('click',e=>{e.stopPropagation();input.click()});$('removeButton').addEventListener('click',e=>{e.stopPropagation();clearFile()});
+      drop.addEventListener('click',e=>{if(!e.target.closest('button'))input.click()});drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}});input.addEventListener('change',()=>setFile(input.files[0]));
+      for(const event of ['dragenter','dragover'])drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add('dragover')});for(const event of ['dragleave','drop'])drop.addEventListener(event,e=>{e.preventDefault();drop.classList.remove('dragover')});drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+      scan.addEventListener('click',async()=>{
+        if(!imageFile)return;
+        if(!window.Tesseract){toast('تعذّر تحميل قارئ النص. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.');return}
+        scan.disabled=true;$('progressWrap').style.display='block';$('progressBar').style.width='0%';$('progressLabel').textContent='جارٍ تجهيز قارئ النص...';$('progressPercent').textContent='0%';setStatus('جارٍ قراءة الصورة');
+        try{
+          worker=await Tesseract.createWorker('ara+eng',1,{logger:m=>{if(m.status){$('progressLabel').textContent=m.status==='recognizing text'?'جارٍ التعرّف على النص...':'جارٍ تحميل بيانات اللغة...'}if(m.status==='recognizing text'&&typeof m.progress==='number'){const p=Math.round(m.progress*100);$('progressBar').style.width=p+'%';$('progressPercent').textContent=p+'%'}}});
+          const result=await worker.recognize(imageFile);text.value=(result.data.text||'').trim();text.dispatchEvent(new Event('input'));setStatus('اكتمل الاستخراج',true);$('progressLabel').textContent='اكتمل استخراج النص';$('progressBar').style.width='100%';$('progressPercent').textContent='100%';toast(text.value?'تم استخراج النص. يرجى مراجعته مع مختص.':'لم نعثر على نص واضح؛ جرّب صورة أوضح.');
+        }catch(error){console.error('OCR processing failed:',error);setStatus('تعذرت القراءة');toast('تعذرت قراءة الصورة. جرّب صورة أوضح واتصالاً مستقراً بالإنترنت.')}
+        finally{if(worker){try{await worker.terminate()}catch{}worker=null}scan.disabled=false}
+      });
+      text.addEventListener('input',()=>{$('charCount').textContent=text.value.length+' حرف'});
+      $('copyButton').addEventListener('click',async()=>{if(!text.value.trim()){toast('لا يوجد نص لنسخه بعد.');return}try{await navigator.clipboard.writeText(text.value);toast('تم نسخ النص.')}catch{ text.select();document.execCommand('copy');toast('تم نسخ النص.')}});
+      $('downloadButton').addEventListener('click',()=>{if(!text.value.trim()){toast('لا يوجد نص لتنزيله بعد.');return}const blob=new Blob([text.value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='riwaa-prescription-text.txt';a.click();URL.revokeObjectURL(url);toast('تم تنزيل النص.');});
+      window.addEventListener('beforeunload',()=>{if(imageUrl)URL.revokeObjectURL(imageUrl);if(worker)worker.terminate()});
+    })();
+  </script>
+</body>
+</html>
