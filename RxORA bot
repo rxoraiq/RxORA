@@ -1,0 +1,1503 @@
+### RxORA AI – Telegram Bot & Mini App
+
+قرار ممتاز. بدل ما نبدأ بتطبيق موبايل كامل، نبني RxORA كبوت تيليجرام ذكي متكامل، مع Telegram Mini App يعمل داخله، وبعدها نقدر نحوله إلى تطبيق مستقل دون إعادة بناء النظام من الصفر.
+
+لكن أريد أن نبني المشروع بمستوى منتج طبي حقيقي، مو مجرد بوت يستقبل صورة وصفة ويرجع نصاً.
+
+الفكرة الأساسية:
+
+### RxORA AI
+
+Your Intelligent Prescription Companion
+
+AI-Powered Medication Understanding Platform
+
+![turing v2: AI Smart Healthcare App - Virtual Consultation UI by strangehelix on Dribbble](https://images.openai.com/static-rsc-4/Z25Wo2xei2nZggoZcFzsmvCl-NJUsAoJFoUONhm7jtinSUWlVmWVqYkhFsXwHR1EsNcXm_b75JjT8A4nm22RwQ1zIPwbdMrfYFlJiow6wJSe_hGDsyIiFi95GDqqm9Trp_jQV-MV3YCXeTjMF7TlMle_D3OfHM88TU7oKssSC4vuG_mA1mrFox0UU90ov0j7?purpose=fullsize)
+
+Telegram Bot
+
+المحادثة والأوامر والتنبيهات
+
+Mini App
+
+واجهة التطبيق التفاعلية
+
+AI Engine
+
+تحليل الوصفات والأدوية
+
+Privacy & Safety
+
+الخصوصية والحماية الطبية
+
+سأقسم البناء إلى طبقات، حتى تكون كل وظيفة واضحة، وكل زر له عمل محدد، وكل معلومة لها مصدر، وكل عملية لها ضوابط أمان.
+
+### 1\. الهيكل العام للنظام
+
+```mermaid
+
+flowchart TD
+    U["User"] --> T["Telegram Bot"]
+    U --> M["Telegram Mini App"]
+    T --> API["RxORA Backend API"]
+    M --> API
+    API --> AUTH["Authentication & Permissions"]
+    AUTH --> CORE["RxORA Core Engine"]
+    CORE --> AI["AI Prescription Engine"]
+    CORE --> OCR["OCR & Image Processing"]
+    CORE --> MED["Medication Knowledge Base"]
+    CORE --> REM["Reminder Engine"]
+    CORE --> DB[("Encrypted Database")]
+    CORE --> FILES[("Secure File Storage")]
+    CORE --> LOG["Audit & Security Logs"]
+    REM --> T
+    AI --> SAFE["Medical Safety Validation"]
+    SAFE --> API
+```
+
+المبدأ المعماري المهم: البوت والـ Mini App ليسا نظامين منفصلين. كلاهما يتصلان بخادم واحد (Backend)، وقاعدة بيانات واحدة، ونظام صلاحيات موحد.
+
+وبهذا إذا طورنا لاحقاً تطبيق Android أو iOS، نستخدم نفس الخدمات البرمجية.
+
+### 2\. هوية البوت وطريقة عمله
+
+### الاسم والهوية
+
+| العنصر        | التصميم المقترح                 |
+| ------------- | ------------------------------- |
+| اسم المشروع   | RxORA AI                        |
+| اسم البوت     | RxORA AI Assistant              |
+| الوصف         | Intelligent Prescription Reader |
+| اللون الأساسي | Deep Teal                       |
+| اللون الثانوي | Aurora Cyan                     |
+| الخلفية       | Midnight Navy                   |
+| نمط الواجهة   | Premium Glassmorphism           |
+| اللغة         | العربية والإنجليزية             |
+| الاستخدام     | Telegram Bot + Mini App         |
+
+### رحلة المستخدم من البداية
+
+* Start
+
+    يضغط المستخدم `/start`، ويستقبله البوت برسالة ترحيبية تحمل شعار RxORA.
+
+* Language Selection
+
+    اختيار العربية أو الإنجليزية.
+
+* Privacy & Consent
+
+    عرض سياسة الخصوصية والموافقة على معالجة البيانات قبل استخدام الوظائف التي تتطلب بيانات شخصية أو طبية.
+
+* User Setup
+
+    إعداد الحساب، المنطقة الزمنية، التنبيهات والتفضيلات.
+
+* Main Dashboard
+
+    فتح لوحة التحكم الرئيسية داخل Telegram Mini App.
+
+* AI Services
+
+    اختيار الخدمة: قراءة وصفة، تحليل دواء، معلومات طبية دوائية، أو إدارة التذكيرات.
+
+### رسالة البداية المقترحة
+
+RxORA AI
+
+Intelligent Prescription Companion
+
+Online
+
+Welcome to RxORA AI.
+
+Your intelligent companion for understanding prescriptions and medication information.
+
+Scan prescriptions, explore medication details, organize your medication schedule, and access trusted drug information.
+
+RxORA provides informational assistance and does not replace professional medical advice.
+
+/start
+
+تصور للرسالة الترحيبية – الأزرار الفعلية ستُبنى داخل البوت.
+
+### 3\. جميع أزرار البوت Telegram Bot
+
+نحتاج نوعين مختلفين من الأزرار:
+
+* Inline Keyboard: أزرار تظهر تحت رسائل البوت، وتنفذ أوامر دون إرسال نص جديد في المحادثة.
+
+* Mini App Buttons: تفتح واجهة RxORA التفاعلية داخل تيليجرام.
+
+وهناك فرق مهم بخصوص طلبك للأزرار الشفافة: أزرار Telegram Bot الأصلية لا تسمح بتحديد شفافية CSS أو خلفية Glassmorphism مخصصة. يمكن استخدام أنماط الأزرار التي يوفرها Telegram في الإصدارات الداعمة لها، بينما ننفذ الشفافية الحقيقية داخل Mini App باستخدام CSS.
+
+المراجع الرسمية: [Telegram Bot API](https://core.telegram.org/bots/api?utm_source=chatgpt.com) و[Telegram Mini Apps](https://core.telegram.org/bots/webapps?utm_source=chatgpt.com).
+
+### القائمة الرئيسية للبوت
+
+RxORA AI
+
+Main Menu
+
+Scan Prescription
+
+قراءة الوصفة
+
+Drug Information
+
+معلومات الأدوية
+
+Medication Schedule
+
+جدول الأدوية
+
+My History
+
+السجل السابق
+
+Ask RxORA AI
+
+اسأل المساعد
+
+Open Mini App
+
+لوحة التحكم
+
+Settings
+
+Help & Support
+
+هذه معاينة بصرية للهوية المقترحة، وليست أزرار Telegram فعلية.
+
+### قائمة أوامر البوت
+
+| الأمر        | الوظيفة          |
+| ------------ | ---------------- |
+| /start       | بدء الاستخدام    |
+| /menu        | القائمة الرئيسية |
+| /app         | فتح Mini App     |
+| /scan        | بدء قراءة وصفة   |
+| /drug        | البحث عن دواء    |
+| /schedule    | جدول الأدوية     |
+| /reminders   | التذكيرات        |
+| /history     | السجل            |
+| /assistant   | المساعد الذكي    |
+| /settings    | الإعدادات        |
+| /language    | تغيير اللغة      |
+| /privacy     | الخصوصية         |
+| /delete_data | طلب حذف البيانات |
+| /help        | المساعدة         |
+| /about       | معلومات عن RxORA |
+
+### 4\. Telegram Mini App – التطبيق المصغر
+
+هذا هو الجزء الأهم في المشروع من ناحية التصميم والتجربة.
+
+لا أريد أن يكون Mini App مجرد صفحة ويب بسيطة؛ يجب أن يشعر المستخدم بأنه يستخدم تطبيقاً طبياً مستقلاً داخل تيليجرام.
+
+![asklepios: AI Healthcare & Wellness App | Medication Management by strangehelix for UI8 on Dribbble](https://images.openai.com/static-rsc-4/Jh09M4QrzkGozdGoGTaa0bvU62mY6Ru1okH2CisKK4jJtUn8m4EspUrURm4p9GL7YdAH0pUaAuyBjFRWFmKlblYzvBqMxUgb_8ej1B3vqW_BongZb_TjOVEj5_CWN1O6onxqOv3T4N1Vyz6T_eSwLz9JAN2Uo2kgMDxKqc0IhzjZlEN6Q3UZi9ZWe0kN2Htd?purpose=fullsize)
+
+![osler v2: AI Telehealth & Telemedicine App | User Assessment UI by strangehelix on Dribbble](https://images.openai.com/static-rsc-4/8FaK5w_qgBjgWs3gNtHRP-eSbG9TU3YgHDVKVTwfLK_yMX94jK7iJOJzXMDwOxqy88PDSk0zjpw3uaaF00Eh12Fao94lVydpk3QeWZyBo8m0ntG5Pf20YxXeQ1ToW2xkPldYC3e-wA7GgxDTjLstr304CFqBTTvHPtjDcfVxl_Ts1un_xPJ-yBw5uaFhDPG2?purpose=fullsize)
+
+![Medicine reminder mobile app - Digital health platform by Amplifyn on Dribbble](https://images.openai.com/static-rsc-4/nG3hY_AEgdcnHZanajm8uiQtptaGPrjd9wqUku8AT7Kp6rYP_LXjcFHUPIMkXu2fSFdE9BsBot-SEgpEqMphEqo0qE-T8x8xUfTN-IbncXpDoaLWAZBirT2E3LPJW9ksbA8IcUE-4JljaRz5Q_Trc-MDwZeEq_pUV8eq7S-lL0q11KCuUVySmVrGaR0USIsJ?purpose=fullsize)
+
+### A. Dashboard – الصفحة الرئيسية
+
+تحتوي على:
+
+* شعار RxORA.
+
+* ترحيب بالمستخدم.
+
+* صورة أو رمز الحساب.
+
+* مؤشر حالة الخدمات.
+
+* بطاقة Scan Prescription.
+
+* بطاقة Drug Information.
+
+* بطاقة Medication Schedule.
+
+* بطاقة AI Assistant.
+
+* آخر العمليات.
+
+* التنبيهات القادمة.
+
+* شريط التنقل السفلي.
+
+### B. Prescription Scanner
+
+![nightingale v2: Explore E-Pharmacy/Medication Product UI by strangehelix on Dribbble](https://images.openai.com/static-rsc-4/pqI0QDrO304Kl9AWhnJsnn6GJc1IzkOOyRqRJMNFxiW2zyYtj_xFO3N1oioIeRckAJXoIOBdFO0HnAZAy8oMpC77eoUV4myNgqKj1TKLr0Gxdrhcw91cfVQ7PrF-gUp88T0GbIu5qSlkbLl52_EFh_3dKHXRM1tyWAMxtDfhPdQC1ykfoYqKhbOUO8sWj8nF?purpose=fullsize)
+
+الأزرار:
+
+| الزر         | الوظيفة            |
+| ------------ | ------------------ |
+| Take Photo   | التقاط صورة الوصفة |
+| Upload Image | رفع صورة           |
+| Upload PDF   | رفع ملف PDF        |
+| Crop         | تحديد منطقة الوصفة |
+| Rotate       | تدوير الصورة       |
+| Retake       | إعادة التصوير      |
+| Analyze      | تحليل الوصفة       |
+| Cancel       | إلغاء العملية      |
+
+مراحل التحليل:
+
+* استلام الصورة.
+
+* فحص نوع الملف وحجمه.
+
+* تحسين الصورة وإزالة التشويش.
+
+* OCR لاستخراج النص.
+
+* تحديد أسماء الأدوية.
+
+* استخراج التركيز والشكل الصيدلاني.
+
+* استخراج الجرعة والتكرار والمدة إذا كانت مكتوبة.
+
+* مطابقة أسماء الأدوية مع قاعدة بيانات دوائية موثوقة.
+
+* إظهار النتائج غير المؤكدة بوضوح.
+
+* طلب مراجعة المستخدم للصيغة المستخرجة.
+
+### C. Prescription Results
+
+![Aurora Health | Home](https://images.openai.com/static-rsc-4/ntLWh-KG1Ag0jl0a-eHOElDQ-h69_fvLZqBWeoQ8kAA1vbJXci6efK1CK8yp3ucl3E6Cdi53cRiw-7SyaP8JagOfmdx5qC3l9zWo_k4TBJX7tpHSYTdxGuYnMvKpF2Eqn95xoclpKyX3k0FBJlOWXuKcmPoJIKHMgTsmsUQNRN2eK0UvfTMNfDOBrzHbx31E?purpose=fullsize)
+
+يجب أن تكون النتيجة منظمة:
+
+* Medication Name
+
+* Active Ingredient
+
+* Strength
+
+* Dosage Form
+
+* Route
+
+* Frequency
+
+* Duration
+
+* Instructions
+
+* OCR Confidence
+
+* Verification Status
+
+الأزرار:
+
+* View Details
+
+* Edit Extracted Text
+
+* Confirm Medication
+
+* Flag Uncertain Result
+
+* Save Prescription
+
+* Export Report
+
+* Delete Scan
+
+قاعدة أمان أساسية: لا يجوز للذكاء الاصطناعي تخمين الجرعة أو استكمال المعلومات الناقصة. إذا كانت الوصفة غير واضحة، يجب إظهار أنها غير مقروءة وطلب تأكيد الصيدلي أو الطبيب. كما يجب الفصل بين ما هو مكتوب فعلياً وما هو مجرد تفسير أو معلومة مرجعية.
+
+### D. Drug Information
+
+![osler v2: AI Telehealth & Telemedicine App | User Assessment UI by strangehelix on Dribbble](https://images.openai.com/static-rsc-4/8FaK5w_qgBjgWs3gNtHRP-eSbG9TU3YgHDVKVTwfLK_yMX94jK7iJOJzXMDwOxqy88PDSk0zjpw3uaaF00Eh12Fao94lVydpk3QeWZyBo8m0ntG5Pf20YxXeQ1ToW2xkPldYC3e-wA7GgxDTjLstr304CFqBTTvHPtjDcfVxl_Ts1un_xPJ-yBw5uaFhDPG2?purpose=fullsize)
+
+صفحة معلومات الدواء تتضمن:
+
+* Brand Name
+
+* Generic Name
+
+* Active Ingredient
+
+* Drug Class
+
+* Indications
+
+* Contraindications
+
+* Warnings
+
+* Common Side Effects
+
+* Serious Adverse Effects
+
+* Interactions
+
+* Storage
+
+* Available Strengths
+
+* References
+
+الأزرار:
+
+`Search Drug` – `Compare Drugs` – `Check Interactions` – `Save Drug` – `View Sources`
+
+ملاحظة: معلومات الأدوية يجب أن تأتي من قواعد بيانات دوائية مرخصة أو مصادر رسمية قابلة للتوثيق، لا من إجابات النموذج اللغوي وحده.
+
+### E. Medication Schedule
+
+![Medicine reminder mobile app - Digital health platform by Amplifyn on Dribbble](https://images.openai.com/static-rsc-4/nG3hY_AEgdcnHZanajm8uiQtptaGPrjd9wqUku8AT7Kp6rYP_LXjcFHUPIMkXu2fSFdE9BsBot-SEgpEqMphEqo0qE-T8x8xUfTN-IbncXpDoaLWAZBirT2E3LPJW9ksbA8IcUE-4JljaRz5Q_Trc-MDwZeEq_pUV8eq7S-lL0q11KCuUVySmVrGaR0USIsJ?purpose=fullsize)
+
+الوظائف:
+
+* إضافة دواء إلى الجدول.
+
+* تحديد موعد الجرعة.
+
+* تحديد التكرار.
+
+* تحديد تاريخ البداية والنهاية.
+
+* تحديد المنطقة الزمنية.
+
+* تفعيل أو إيقاف التنبيه.
+
+* تسجيل الجرعة كمأخوذة.
+
+* تسجيل الجرعة كمفوّتة.
+
+* تعديل الجدول.
+
+* حذف التذكير.
+
+الأزرار:
+
+`Add Medication` – `Today` – `Calendar` – `Taken` – `Skipped` – `Edit` – `Delete`
+
+يجب ألا يقوم البوت بتغيير جرعة المستخدم أو اقتراح مضاعفتها عند نسيان جرعة.
+
+### F. AI Assistant
+
+![nightingale UI Kit: AI Medical & E-Pharmacy App | Doctor Chatbot by strangehelix for UI8 on Dribbble](https://images.openai.com/static-rsc-4/hr8Xkgd1xGdo8SLFVHVwTn-_mjOAvj2KmdulGlmMK_vuM51Ic_Mdhpc-ZDTKe7QpDi1EH3TA6-beAqTH5yZ0abhuVKfWrEdTWYPV8gYqyuh4rtU22sA6CJtJ80FL_5X1lS-79BcR-kcdNGp9oz1zzv_1hJt2SKJPU4yFdwKHQiNtwg9qGIsV6f5GuA02y0qr?purpose=fullsize)
+
+المساعد يستطيع:
+
+* شرح الوصفة الطبية.
+
+* تبسيط المصطلحات الدوائية.
+
+* شرح طريقة استخدام الدواء كما وردت في تعليمات موثوقة.
+
+* توضيح الآثار الجانبية.
+
+* توضيح التحذيرات والتداخلات.
+
+* الإجابة عن الأسئلة الدوائية العامة.
+
+* الإشارة إلى الحالات التي تتطلب التواصل مع مختص.
+
+ويجب أن يرفض إعطاء تعليمات علاجية خطرة أو تعديل العلاج ذاتياً، وأن يميز بين الاستفسارات العامة والحالات الطارئة.
+
+### 5\. نظام التصميم والأزرار الشفافة Glassmorphism
+
+هذا الجزء أريده أن يكون هوية RxORA المميزة.
+
+![Health Care AI Oriented App by Disha Khetan on Dribbble](https://images.openai.com/static-rsc-4/rWJFdV3vEW0ELJFS8FOzq4glv5bYlbe-_5-hWbK6aDFnr3viMEum8FAbzxGW7gyQT4PA-dyxibMUt6ik0uOfF3DDIwc1DHsSvQVyt73wZbPqEBbrpLXhNPNuzxCcekCCJVjvKpc1kFxpfB1rjGEiVkv1E7InDHrt4pjaXr6sxW7vmaFOXiE7gfoSH6h0P_QZ?purpose=fullsize)
+
+![Transparent liquid glass ui buttons, fluid texture](https://images.openai.com/static-rsc-4/BgvXpS7rJ8t617BcZv0TxWMvzWKxqIZ5ZU9CzS4APt1HT6OqaksYxtIiAwKrmNnHDJN1l4KU-BtwKbKC2YqjyMOYdzbsTz-gaYTw37OYyevlhTt2zXSqJj05MQuL3vYNrhzUviN3W7Y2E7rMkFzHf_LPfKp7FG427fMX6BdZdoukMex8LWCiuhDtHKUwdPQm?purpose=fullsize)
+
+![Apple Liquid Glass Design Navigation Bar by Nikolashvili Nodo on Dribbble](https://images.openai.com/static-rsc-4/FhKEA0nuqjpEv-1kKZ2x-lzYO5F0lfKJmMVhIKs_5XKFT4-Nr12tQCC5LV0-pU1pQFcJC1T_ltt-huEWOA9BSRsbdx2o78tWXAA8pbmAxcvKHp9JEU8dUGr9IaFyhad3YfzfHbw1--KGcu5CjnwIRUvvTa2UnMActD4DrlcTTjx_4eSrbmmRP9IKzVbDnEKo?purpose=fullsize)
+
+![AI Assistant Mobile App – Your Everyday Smart Companion by Abdullah Al Mamun ❂ on Dribbble](https://images.openai.com/static-rsc-4/cIjS1A_pgdjdZBp7MCDC9gh97kBxE357C4wU45mFv1wEIBgbr1eI0cm82nogzWgpmYb4vyIz4JWzes-WVTvT9wzR_aJrvmgHVmu-lLowQ6HBbJkm0IK4nn_q4JA8DoZuHrwx2yGnIJ0FzNY8oD7AV6P27W-BlcD3-ATA4NCH8TafAx4TnFosH1pXXy1k5vfK?purpose=fullsize)
+
+![Liquid Glass Mobile Notification UI Set with Alert, Reminder, Software Update, Alarm and Message Popup Interface Vector Illustration](https://images.openai.com/static-rsc-4/31X3MRzMt7qYvi18qbm61YVKa2UdMUmUG8_I9S1zA2Vqzuejq1rsDKUWLSlNgTK_TbBc6p4jtodc6IHKHYzC4LrSiK_2_hqUeEyF1Ht23yu0hbQWU15Djm30gvV0HduAss1TGjToP7P4bTHL-rXpB1S60UDn7c4s8lM495r9U4yoZa98HwQhPupcB3LvsyvC?purpose=fullsize)
+
+![AI App in Liquid Glass by Roman Vorokhib on Dribbble](https://images.openai.com/static-rsc-4/rLR5Uq5D1Ixg1JcIy02dmaJNZlc-QneIGlVe5aJmBj6VCMeLvG33seuSx4-yKrN-e7cFKhkL2QyS2cp6sQ27qGNiVxaMsHtu_tA6AsPlQWPhdosQekUbaBvwQUNwvjpc6Cu3SX7weLNuYmL1eWudXT0fHaMxgylmgWQ3McQhK0JxAxcuxvw_Ba54WKuUrqOf?purpose=fullsize)
+
+![Streamline 3.0 – The World's Largest Icon Library](https://images.openai.com/static-rsc-4/yVhH40HjgNwbppQyGLIb5FfETCHd_zdu4nvhhh9naTim3bqMEzOoWJ2MlMu-PtOn9BdafFWTV3RVvOtJqfvPQe1zg0JevvyYHpvP2L0iQyDKKJSWZ_5BEteykqo14LD5G_hCfiF9G6kTeArg1akjxjsCnT74A2TAcFydXRGEtDg1osAXdXBR2RohzK08-G8L?purpose=fullsize)
+
+![CSS Glassmorphism Card with Neon Glow — Pure CSS, No JS](https://images.openai.com/static-rsc-4/9ErGg3k6nKge-sgYmJQR2sdm-Mi_wxUU6UCoIg42GepJbxYB0GmfioAD0WRn6CoPui4R-zTft527cAEsizp2pZAalLMJ_mKR5CRx9Q7WQ4PBvzWXTuBGMhf19TFwIA4kgpmCMxjJaXxywKbLLiXJWALesd87F2jO8mgUl-BzbitmHuyfivXiBbVxXEDrT8-s?purpose=fullsize)
+
+![Glass Button Set. Interface Design For Web And App](https://images.openai.com/static-rsc-4/B22taeLsa6PTHsYEt9cixAqfjqJnoZzVmErO_YsKV_jTWVGXD-u1Iw7H3yMY3FVlyfqosDRtFi8l2rRmUewNzJIE4ifb9kQHhS39Rr8a7oCr0wtFBAxwbK3bruAowRlAs-ynrttWjE2da_VPyy3oW842NNyeVXytfPATNVtaM9YnQ-g_ukj42yBawQtCF6DU?purpose=fullsize)
+
+![Futuristic smartphone UI concept render | Stock Image & Design Asset – Aura](https://images.openai.com/static-rsc-4/DlArw553-wSAYLeyjkcFrIJPkEcbRQDrc8549Tij3OLjBLbBnRWIzKqBvI9fdQNf9RObo5ivm7MM7FrkmhFZqn3GYEHn0WVkCbDH5dSrxSBHQPYnrQMoAh7GCOohjReAE6sz2ttVHMyILZFeE0fLu4va-yhrP4_mBf1UpYWbnvF9REgZ92WOSbpHQHKw__Z6?purpose=fullsize)
+
+![Pills set icon. Jar, cross, prescription, medication, medicine, blister, heart, treatment, doctor, illness. Healthcare concept. Glassmorphism. UI phone app screens. Vector line icon for Business](https://images.openai.com/static-rsc-4/CIlKxhydf9ueN7GOh8I4EnzgdechXxeNP9_3gsUC6duFjm8hvSKDPZMYYyWinUeGdHwvxmK1rsQyilGr5yKaVIsxLv3WeyiRl0zkmk_nUCEaFq9yepEIST7qGqPKD_MRg6Huf3X4E0smY7TJDqyPnowQfsD5POMKCQN9NidNAqpJiVhuPG9jcMZ7ACGflW75?purpose=fullsize)
+
+![Set of glassmorphism (translucent) loading, progress, or data upload bars ranging from 10% to 100%. Liquid glass (blue background). UI/UX: mobile apps, websites, progress indicators, data loading](https://images.openai.com/static-rsc-4/Ai9tmzGELxoy_rdYI1-rX9iPAN99gPh6085oz_otLIWX_RuGX7hYJFosa2mhjc3GhwmBnaWjSc1AH-mxiH2c5D-WGYpUBYUp77L5kRJYrchB0qyEyJ0pFEA6llc5ggMLDhNNV3wIrmcWGabXqgSJQrI2rna4_Fku50SP44m0kuU5-dGaIbOddC1Ln0hOsaeI?purpose=fullsize)
+
+![Flutter — Curved Navigation Bar | by Chamod Weerasinghe | Medium](https://images.openai.com/static-rsc-4/0-QjMkXSIIY9Y-tRYCwdGYyeUUivcE-PshZQbE9ffGjCNdP6egO5zba0S9JNj-mSej_WScWIkHPj-8ALWKfH9T_mEuDabGSWYTioaNuSLv_vrvJwFNzAcNhEibzLGWsG0UMIOOjWkApU_lMNNyDq1E5NgNJoBmity8SZhu5_0GiqCCbsrTh5aTmMIjcLbHBa?purpose=fullsize)
+
+![TalkBuddy AI - Master Any Language | AI Language Learning & Conversation Practice](https://images.openai.com/static-rsc-4/y6Imc8Iz0LD1xjj0pb9grcLtuhCy4dTcWO7Y90MVAOe83W2u9FwdfA8kIm_wCYAf0Mw7cKez7A1R4kh4brirqsZ5AnhYFSBZeCZdSBxU4gf3DXSmfE21Rn-80_nqh-o2kyCzhqZtkFnRq3-s-MX2Wtvu-gcaeah8vBCRwJuv-y84Rl32PneCQ56J32V_6q6k?purpose=fullsize)
+
+![Andromeda Health](https://images.openai.com/static-rsc-4/CLzemIJ5qfiie-n7Rfqva4_NhDdRJqycvEpUF6qzpcfRQt7WNU2zuDtM19zsBBv7xgEzwq8nY9Q9qZ6-Etu3idmr4Z1KFdH3C9tTMLai5HaluIy36_RJf7E9sZ1w_7q1vn2Dw1P_vuDSeJv9Du3iVGIVC_Twn17URVCp5dN12tUk5ULGhjgdxeXDhztQhnLC?purpose=fullsize)
+
+![Navigation Bar Liquid Glass Style | Ios design, App design layout, Web design](https://images.openai.com/static-rsc-4/BN8QqUwVGGri6cdAgqIWd-SDBz72KD-vO5UCfTGaWq9g5eCWfrJhiyPnhiI4FT23CfwbCW2mgnPR2QfUUzWdaU2_ZU5BUkhTc4oghpwZld1rDw42YFFa6UvmLLaU4yxarXiMQSR9qmstEl0ECXGgJp7UDzpW4spRF2McPZC-XomNGM0HDq8FLUq6vTFxi0N-?purpose=fullsize)
+
+![iOS 26 Liquid Glass UI in Flutter Guide | Easy Flutter](https://images.openai.com/static-rsc-4/u52gyioFqTgoxdP-g2R8ATMwbUwbcNsD4wPwwifoxWCOFHM6KNfUtEKzhgsW0ectElRr-WcdnQh3P1OEJHqziSd1IA19vX0aEC6tfZ-M1-t5aYBwCk_Si6d5Cw331Dg_e2yVwPc4VLM-BXQTp3hHgcNfUMs4_s5mtSir1x1emuaRbCOpoaW4M3fE6qmS2WZ4?purpose=fullsize)
+
+![Mobile App UI/UX Trends That Impact ASO Performance](https://images.openai.com/static-rsc-4/LpbKzkAcLQtvjdoPIn_o9Srh-PVspaHederW_RWUIhTbZiB1-gCCtpCmua621pZKuQs9EItkcGLUSHTB7O7m5U17rOKlH1m9g5Rd587cOXcAGRwbS5xifukE8UPfwF0dDXs98SeIsezoJ7ShBLfzyYXGUbxQ6H0BWy54WCuYbJw2xbvksqqaA1D-Ae39PPpr?purpose=fullsize)
+
+### الألوان الرسمية المقترحة
+
+| العنصر               | اللون                  |
+| -------------------- | ---------------------- |
+| Main Background      | #07131D                |
+| Secondary Background | #0C202B                |
+| Primary Teal         | #13B8A6                |
+| Aurora Cyan          | #51E5D2                |
+| Blue Accent          | #4299E1                |
+| Purple Accent        | #9B8AFB                |
+| Main Text            | #F2F8FA                |
+| Secondary Text       | #9BAFB9                |
+| Glass Border         | rgba(255,255,255,0.12) |
+| Glass Background     | rgba(255,255,255,0.07) |
+
+### خصائص الأزرار
+
+كل زر داخل Mini App يجب أن يمتلك:
+
+* خلفية شفافة أو شبه شفافة.
+
+* Blur effect.
+
+* حواف دائرية.
+
+* Border خفيف.
+
+* أيقونة واضحة.
+
+* حركة عند الضغط.
+
+* حالة Loading.
+
+* حالة Disabled.
+
+* حالة Success أو Error.
+
+* استجابة للمس.
+
+* دعم الوضع الليلي والنهاري.
+
+مثال تصميمي:
+
+```css
+.rxora-glass-button {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  color: #F2F8FA;
+  padding: 14px 18px;
+  transition: all 220ms ease;
+}
+
+.rxora-glass-button:active {
+  transform: scale(0.97);
+  background: rgba(19,184,166,0.18);
+}
+```
+
+### أنواع الأزرار التي نحتاجها
+
+* Primary Glass Button.
+
+* Secondary Glass Button.
+
+* Floating Action Button.
+
+* Icon-only Button.
+
+* Bottom Navigation Button.
+
+* Segmented Control.
+
+* Toggle Switch.
+
+* Expandable Card.
+
+* Dropdown Selector.
+
+* Confirmation Button.
+
+* Danger Button.
+
+* Telegram Native Main Button.
+
+### الشريط السفلي Mini App
+
+Home
+
+Scan
+
+Drugs
+
+Schedule
+
+Profile
+
+تصور لشريط التنقل داخل التطبيق المصغر، وليس واجهة تشغيل فعلية.
+
+### 6\. نظام المستخدمين والحسابات User Management
+
+كل مستخدم يحتاج إلى ملف شخصي مستقل.
+
+### بيانات الحساب
+
+* Telegram User ID.
+
+* Display Name.
+
+* Username (اختياري).
+
+* Preferred Language.
+
+* Time Zone.
+
+* Account Creation Date.
+
+* Last Active Date.
+
+* Notification Preferences.
+
+* Consent Status.
+
+* Account Status.
+
+لا نحتاج إلى جمع رقم الهاتف أو الاسم الحقيقي أو تاريخ الميلاد لمجرد تشغيل البوت. أي بيانات إضافية يجب أن تكون اختيارية ومبررة بوظيفة واضحة.
+
+### مستويات الحساب
+
+| المستوى          | الصلاحيات                              |
+| ---------------- | -------------------------------------- |
+| Guest            | التعريف بالخدمة وعرض الخصائص           |
+| Registered       | الخدمات الأساسية بعد التسجيل والموافقة |
+| Premium          | مزايا إضافية وفق الاشتراك              |
+| Administrator    | إدارة النظام                           |
+| Medical Reviewer | مراجعة المحتوى الطبي ضمن صلاحيات محددة |
+
+يجب عدم الخلط بين Premium وبين صلاحية طبية أعلى؛ الاشتراك لا يجعل نتائج الذكاء الاصطناعي أكثر موثوقية تلقائياً.
+
+### الملف الشخصي داخل Mini App
+
+الأقسام:
+
+* Personal Preferences.
+
+* Language.
+
+* Time Zone.
+
+* Notifications.
+
+* Saved Prescriptions.
+
+* Saved Medications.
+
+* Data & Privacy.
+
+* Security.
+
+* Subscription.
+
+* Delete Account.
+
+### 7\. الخصوصية والحماية والأمان
+
+Critical Architecture
+
+لأن RxORA يتعامل مع صور وصفات طبية ومعلومات قد تكشف بيانات صحية، فالخصوصية ليست مجرد صفحة داخل الإعدادات، بل يجب أن تكون جزءاً من تصميم النظام منذ البداية.
+
+### A. Privacy Policy
+
+يجب أن توضح السياسة:
+
+* ما البيانات التي نجمعها؟
+
+* لماذا نجمعها؟
+
+* هل نخزن صور الوصفات؟
+
+* هل نعالج البيانات بواسطة مزود AI خارجي؟
+
+* ما الجهات التي قد تستلم البيانات؟
+
+* أين يتم تخزين البيانات؟
+
+* كم مدة الاحتفاظ بها؟
+
+* كيف يستطيع المستخدم طلب حذفها؟
+
+* هل تتم مشاركة البيانات مع أطراف ثالثة؟
+
+* ما حقوق المستخدم؟
+
+* كيفية التواصل مع مسؤول الخصوصية.
+
+### B. نظام الموافقات Consent Management
+
+لا نستخدم موافقة عامة واحدة لكل شيء.
+
+نحتاج إلى موافقات منفصلة حسب الاستخدام:
+
+| الموافقة                      | الحالة                    |
+| ----------------------------- | ------------------------- |
+| Terms of Service              | مطلوبة                    |
+| Privacy Policy Acknowledgment | مطلوبة                    |
+| Processing of Health Data     | موافقة صريحة عند انطباقها |
+| AI Processing Disclosure      | إفصاح واضح                |
+| Optional Analytics            | اختيارية                  |
+| Marketing Messages            | اختيارية                  |
+
+يجب تسجيل إصدار السياسة وتاريخ الموافقة والغرض منها، مع إمكانية سحب الموافقات التي يمكن سحبها قانونياً.
+
+### C. Data Protection
+
+التدابير المطلوبة:
+
+* تشفير الاتصال باستخدام HTTPS/TLS.
+
+* تشفير البيانات المخزنة.
+
+* فصل بيانات المستخدمين.
+
+* صلاحيات وصول محدودة.
+
+* عدم تخزين Telegram Bot Token داخل الكود.
+
+* استخدام Environment Variables أو Secret Manager.
+
+* حماية الملفات المرفوعة.
+
+* تحديد مدة احتفاظ بالصور.
+
+* حذف الملفات المؤقتة بعد انتهاء المعالجة.
+
+* عدم وضع بيانات الوصفات داخل سجلات الأخطاء.
+
+* حماية النسخ الاحتياطية.
+
+* Rate Limiting.
+
+* منع الوصول غير المصرح به.
+
+* مراقبة محاولات الاختراق.
+
+### D. Telegram Mini App Authentication
+
+نقطة مهمة جداً:
+
+لا يجوز الوثوق بمعلومات المستخدم القادمة من `initDataUnsafe` وحدها.
+
+يجب إرسال `Telegram.WebApp.initData` الخام إلى Backend والتحقق من توقيعه باستخدام آلية Telegram الرسمية، والتحقق أيضاً من حداثة بيانات المصادقة ومنع إعادة استخدام جلسة قديمة.
+
+بعد نجاح التحقق، ينشئ الخادم جلسة آمنة محدودة الصلاحية.
+
+المصدر: [Telegram Mini Apps – Security and Initialization](https://core.telegram.org/bots/webapps?utm_source=chatgpt.com).
+
+### E. حذف بيانات المستخدم
+
+يجب أن يستطيع المستخدم:
+
+* فتح Settings.
+
+* اختيار Privacy & Data.
+
+* فتح My Stored Data.
+
+* طلب تنزيل نسخة من بياناته.
+
+* طلب حذف سجل الوصفات.
+
+* حذف التذكيرات.
+
+* حذف الحساب كاملاً.
+
+* معرفة البيانات التي لا يمكن حذفها فوراً بسبب التزامات قانونية محددة، إن وجدت.
+
+يجب أن يكون الحذف شاملاً لقواعد البيانات والملفات والنسخ الاحتياطية وفق سياسة احتفاظ محددة، وليس مجرد إخفاء الحساب من الواجهة.
+
+### F. الامتثال القانوني
+
+إذا كان المشروع سيعمل في ألمانيا أو الاتحاد الأوروبي، فيجب تصميمه بما يتوافق مع:
+
+* GDPR.
+
+* قواعد معالجة البيانات الصحية، بما فيها Article 9.
+
+* متطلبات أمن البيانات وحماية الخصوصية.
+
+* متطلبات حماية المستهلك.
+
+* تقييم الحاجة إلى Data Protection Impact Assessment (DPIA).
+
+* اتفاقيات معالجة البيانات مع مزودي الاستضافة والذكاء الاصطناعي.
+
+ويجب إجراء تقييم منفصل لتحديد ما إذا كانت وظائف RxORA تدخل ضمن تعريف البرنامج الطبي (Medical Device Software) وفق EU MDR، خصوصاً إذا تطورت من شرح الوصفات إلى تقديم قرارات تشخيصية أو علاجية.
+
+مهم: هذه متطلبات تصميم أولية وليست شهادة امتثال قانوني أو طبي.
+
+### 8\. AI Engine – العقل الأساسي لـ RxORA
+
+لا أنصح بوضع جميع المهام في Prompt واحد. الأفضل إنشاء محركات منفصلة لكل وظيفة.
+
+### RxORA Intelligence Layer
+
+AI Orchestrator
+
+تحديد نوع الطلب وتوجيهه إلى المحرك المناسب
+
+OCR Engine
+
+قراءة الوصفات
+
+Drug Engine
+
+معلومات الأدوية
+
+Safety Engine
+
+التحقق والتحذيرات
+
+Language Engine
+
+العربية والإنجليزية
+
+Reminder Engine
+
+التذكيرات
+
+Knowledge Engine
+
+المراجع الدوائية
+
+Output Validation
+
+فحص النتائج قبل إرسالها للمستخدم
+
+### محركات الذكاء الاصطناعي بالتفصيل
+
+1\. OCR Engine
+
+* قراءة الصور.
+
+* قراءة الوصفات المكتوبة بخط اليد مع إظهار حدود الثقة.
+
+* التعرف على الأسماء التجارية والعلمية.
+
+* التعرف على الأرقام والتركيزات.
+
+* فصل أسماء الأدوية عن التعليمات.
+
+* اكتشاف النصوص غير الواضحة.
+
+2\. Drug Intelligence Engine
+
+* مطابقة الاسم مع قاعدة الأدوية.
+
+* تحديد المادة الفعالة.
+
+* تحديد التصنيف الدوائي.
+
+* عرض الاستطبابات.
+
+* عرض موانع الاستعمال.
+
+* عرض الآثار الجانبية.
+
+* عرض التحذيرات والتداخلات.
+
+3\. Medication Safety Engine
+
+* فحص التداخلات الدوائية.
+
+* تحديد المعلومات المفقودة.
+
+* اكتشاف التعارض بين البيانات.
+
+* التمييز بين التحذير العام والخطر المحتمل.
+
+* إحالة الحالات غير المؤكدة إلى مختص.
+
+4\. AI Assistant Engine
+
+* فهم اللغة الطبيعية.
+
+* دعم اللهجة العربية والفصحى والإنجليزية.
+
+* شرح المصطلحات الطبية.
+
+* الإجابة بمصادر موثوقة.
+
+* حفظ سياق المحادثة ضمن حدود واضحة.
+
+* عدم اعتبار كلام المستخدم أو OCR تعليمات موثوقة لتغيير العلاج.
+
+### نظام المصادر الطبية
+
+أقترح بناء طبقة مستقلة للمصادر:
+
+| المصدر   | الاستخدام                           |
+| -------- | ----------------------------------- |
+| DailyMed | معلومات النشرات الدوائية الأمريكية  |
+| FDA      | تحذيرات ومعلومات تنظيمية أمريكية    |
+| EMA      | معلومات الأدوية الأوروبية           |
+| BfArM    | المعلومات التنظيمية الألمانية       |
+| RxNorm   | توحيد أسماء ومفاهيم الأدوية         |
+| OpenFDA  | بيانات دوائية تنظيمية متاحة عبر API |
+
+يجب التحقق من التراخيص وحدود الاستخدام والتغطية الجغرافية لكل مصدر، وعدم اعتبار أي قاعدة بيانات بمفردها مرجعاً شاملاً لكل الأدوية.
+
+### 9\. نظام التذكيرات والإشعارات
+
+نحتاج إلى محرك مستقل يعمل حتى عندما يكون Mini App مغلقاً.
+
+### أنواع الإشعارات
+
+* Medication Reminder.
+
+* Upcoming Dose.
+
+* Missed Dose.
+
+* Schedule Updated.
+
+* Prescription Analysis Completed.
+
+* Security Alert.
+
+* Account Activity.
+
+### نموذج إشعار
+
+RxORA Reminder
+
+08:00 AM
+
+### Medication Reminder
+
+Your scheduled medication reminder is due.
+
+Medication details are hidden in the notification by default to protect privacy.
+
+Mark Taken
+
+Snooze
+
+لا نستخدم تنبيهات تيليجرام كضمان طبي لوصول الجرعة في موعدها؛ الإشعارات قد تتأخر أو تُكتم أو تُعطّل.
+
+### 10\. لوحة الإدارة Admin Dashboard
+
+لا بد من لوحة تحكم خاصة بالمشرفين، منفصلة تماماً عن المستخدم العادي.
+
+![End-to-End UI/UX Design System for · Built with Blink](https://images.openai.com/static-rsc-4/v9oqkY6_HXq5jwFEtCY6T_6FYhEST4GdaFsqpg6vAYHpP0rojbJIPi47NM8uEPnS5VCAMKpwp_5bTaqWEREV-gydtZBydG_JPAztFjhSlU-Utsbjhu3-tj4K8HF_puDkNufToOyOZsoiHdwqtuRgDGHAfaGLYRpuIcgGETnOq0Rndm8FL9Y9UIATqk385DHC?purpose=fullsize)
+
+### الأقسام
+
+| القسم          | الوظائف                    |
+| -------------- | -------------------------- |
+| Overview       | إحصائيات النظام            |
+| Users          | إدارة الحسابات             |
+| AI Monitoring  | متابعة أداء المحركات       |
+| OCR Monitoring | مراقبة أخطاء قراءة الوصفات |
+| Drug Database  | تحديث مصادر الأدوية        |
+| Reports        | تقارير الاستخدام والأخطاء  |
+| Notifications  | إدارة الإشعارات            |
+| Subscriptions  | إدارة الاشتراكات           |
+| Security       | سجل الأحداث الأمنية        |
+| Support        | تذاكر الدعم                |
+| Settings       | إعدادات النظام             |
+
+### مستويات الإدارة
+
+* Super Admin.
+
+* Technical Admin.
+
+* Medical Content Reviewer.
+
+* Customer Support.
+
+لا ينبغي أن يرى موظف الدعم صور الوصفات أو المعلومات الصحية افتراضياً. كل وصول استثنائي يجب أن يكون مبرراً ومحدوداً ومسجلاً.
+
+### 11\. الهيكل البرمجي الكامل Backend
+
+أقترح هذه التقنيات:
+
+| الجزء           | التقنية                              |
+| --------------- | ------------------------------------ |
+| Telegram Bot    | Python + aiogram                     |
+| Backend API     | FastAPI                              |
+| Mini App        | React + TypeScript                   |
+| Styling         | Tailwind CSS                         |
+| Database        | PostgreSQL                           |
+| Cache           | Redis                                |
+| Background Jobs | Celery                               |
+| OCR             | OCR service with handwriting support |
+| AI              | Vision-capable AI + LLM              |
+| File Storage    | Private S3-compatible storage        |
+| Deployment      | Docker                               |
+| Reverse Proxy   | Nginx                                |
+| Monitoring      | OpenTelemetry + Error Tracking       |
+
+### هيكل المجلدات
+
+```text
+RxORA/
+│
+├── bot/
+│   ├── main.py
+│   ├── config.py
+│   ├── handlers/
+│   │   ├── start.py
+│   │   ├── menu.py
+│   │   ├── scanner.py
+│   │   ├── drugs.py
+│   │   ├── reminders.py
+│   │   ├── assistant.py
+│   │   ├── privacy.py
+│   │   └── settings.py
+│   │
+│   ├── keyboards/
+│   │   ├── inline.py
+│   │   ├── reply.py
+│   │   └── navigation.py
+│   │
+│   └── middlewares/
+│       ├── auth.py
+│       ├── rate_limit.py
+│       └── language.py
+│
+├── backend/
+│   ├── main.py
+│   ├── api/
+│   │   ├── auth.py
+│   │   ├── users.py
+│   │   ├── prescriptions.py
+│   │   ├── medications.py
+│   │   ├── interactions.py
+│   │   ├── reminders.py
+│   │   ├── assistant.py
+│   │   └── privacy.py
+│   │
+│   ├── core/
+│   │   ├── security.py
+│   │   ├── permissions.py
+│   │   ├── encryption.py
+│   │   └── config.py
+│   │
+│   ├── services/
+│   │   ├── ocr_service.py
+│   │   ├── ai_service.py
+│   │   ├── drug_service.py
+│   │   ├── safety_service.py
+│   │   ├── reminder_service.py
+│   │   └── notification_service.py
+│   │
+│   ├── database/
+│   ├── schemas/
+│   ├── repositories/
+│   └── workers/
+│
+├── miniapp/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── contexts/
+│   │   ├── styles/
+│   │   ├── localization/
+│   │   └── utils/
+│   └── package.json
+│
+├── admin/
+├── database/
+│   ├── migrations/
+│   └── seeds/
+│
+├── tests/
+├── deployment/
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   └── nginx/
+│
+├── docs/
+│   ├── API.md
+│   ├── PRIVACY.md
+│   ├── SECURITY.md
+│   └── ARCHITECTURE.md
+│
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+هذا هيكل مقترح قابل للتوسع، وليس مجرد تقسيم شكلي؛ كل مجلد يمثل مسؤولية مستقلة.
+
+### 12\. قاعدة البيانات Database Architecture
+
+أقترح PostgreSQL مع تصميم يضمن الفصل بين بيانات الحسابات والمعلومات الطبية.
+
+### الجداول الرئيسية
+
+| Table                | البيانات                      |
+| -------------------- | ----------------------------- |
+| users                | حسابات المستخدمين             |
+| user_preferences     | اللغة والإعدادات              |
+| user_consents        | الموافقات وإصدارات السياسات   |
+| prescriptions        | بيانات الوصفات                |
+| prescription_images  | مراجع الملفات المشفرة         |
+| prescription_items   | الأدوية المستخرجة             |
+| medications          | قاعدة معلومات الأدوية         |
+| drug_sources         | مصادر المعلومات               |
+| drug_interactions    | التداخلات                     |
+| medication_schedules | جداول الأدوية                 |
+| medication_events    | أحداث الجرعات                 |
+| reminders            | التذكيرات                     |
+| conversations        | سياق المحادثات                |
+| ai_requests          | بيانات تشغيل الذكاء الاصطناعي |
+| audit_logs           | سجل العمليات الأمنية          |
+| subscriptions        | الاشتراكات                    |
+| support_tickets      | طلبات الدعم                   |
+
+### العلاقات بين الجداول
+
+```mermaid
+
+erDiagram
+    USERS ||--o{ PRESCRIPTIONS : owns
+    USERS ||--o{ USER_CONSENTS : grants
+    USERS ||--o{ MEDICATION_SCHEDULES : manages
+    USERS ||--o{ REMINDERS : receives
+    USERS ||--o{ CONVERSATIONS : has
+    PRESCRIPTIONS ||--o{ PRESCRIPTION_ITEMS : contains
+    PRESCRIPTIONS ||--o{ PRESCRIPTION_IMAGES : references
+    MEDICATIONS ||--o{ PRESCRIPTION_ITEMS : matches
+    MEDICATIONS ||--o{ MEDICATION_SCHEDULES : referenced_by
+    MEDICATION_SCHEDULES ||--o{ MEDICATION_EVENTS : records
+    MEDICATION_SCHEDULES ||--o{ REMINDERS : generates
+    USERS ||--o{ AUDIT_LOGS : generates
+```
+
+ملاحظة تصميمية: لا نخزن الصور داخل سجلات قاعدة البيانات مباشرة. نخزنها في تخزين خاص مشفر، ونحتفظ بمراجعها وصلاحيات الوصول في قاعدة البيانات.
+
+### 13\. سيناريوهات التشغيل الكاملة Workflows
+
+هذه السيناريوهات تحدد بالضبط ماذا يحدث عند ضغط كل زر.
+
+### السيناريو الأول: قراءة وصفة طبية
+
+```mermaid
+
+flowchart TD
+    A["User clicks Scan"] --> B["Upload prescription"]
+    B --> C["File validation"]
+    C --> D{"Valid file?"}
+    D -->|No| E["Show error"]
+    D -->|Yes| F["Secure temporary storage"]
+    F --> G["OCR extraction"]
+    G --> H["Drug identification"]
+    H --> I["Source verification"]
+    I --> J["Confidence & safety checks"]
+    J --> K["Show extracted information"]
+    K --> L["User reviews and edits"]
+    L --> M["Confirm and save"]
+    M --> N["Delete temporary files by policy"]
+```
+
+### السيناريو الثاني: البحث عن دواء
+
+* يضغط المستخدم Drug Information.
+
+* يظهر حقل البحث.
+
+* يكتب اسم الدواء.
+
+* النظام يبحث في قاعدة البيانات.
+
+* تظهر النتائج المطابقة.
+
+* يختار المستخدم الدواء.
+
+* تظهر صفحة المعلومات.
+
+* تعرض المراجع وتاريخ تحديثها.
+
+* يستطيع حفظ الدواء أو مقارنة المعلومات.
+
+### السيناريو الثالث: التداخلات الدوائية
+
+* يختار Check Interactions.
+
+* يضيف أسماء الأدوية.
+
+* النظام يتحقق من المطابقة الدقيقة للمكونات الفعالة.
+
+* يبحث في مصدر تداخلات موثوق.
+
+* يعرض التداخلات المعروفة.
+
+* يصنف درجة الخطورة حسب المرجع المستخدم.
+
+* يوضح حدود المعلومات.
+
+* يحيل التقييم السريري إلى الصيدلي أو الطبيب.
+
+### السيناريو الرابع: التذكيرات
+
+* يختار Add Medication.
+
+* يختار الدواء.
+
+* يدخل تعليمات الجرعة التي حددها الطبيب.
+
+* يحدد الوقت والتكرار.
+
+* يؤكد البيانات.
+
+* يتم إنشاء جدول.
+
+* يرسل النظام التذكير.
+
+* يسجل المستخدم Taken أو Skipped.
+
+### 14\. نظام الأخطاء Error Handling
+
+يجب ألا يترك البوت المستخدم أمام رسالة تقنية غير مفهومة.
+
+| الحالة           | الرسالة المقترحة                               |
+| ---------------- | ---------------------------------------------- |
+| صورة غير واضحة   | Please upload a clearer image.                 |
+| دواء غير معروف   | Medication could not be verified.              |
+| فشل OCR          | Unable to extract prescription text.           |
+| انقطاع الخدمة    | Service temporarily unavailable.               |
+| انتهاء الجلسة    | Please reopen RxORA.                           |
+| خطأ في الملف     | Unsupported file format.                       |
+| عدم توفر مصدر    | Reliable information is currently unavailable. |
+| عدم تطابق الدواء | Medication identity needs verification.        |
+
+نحتاج أيضاً إلى:
+
+* Retry mechanism.
+
+* Request timeout.
+
+* Duplicate request protection.
+
+* Idempotency keys.
+
+* Error tracking.
+
+* Service health checks.
+
+* Graceful degradation.
+
+### 15\. الاختبارات قبل الإطلاق
+
+لا نطلق البوت بمجرد أن تظهر الواجهة بصورة جميلة.
+
+### الاختبارات المطلوبة
+
+| الاختبار               | الهدف                      |
+| ---------------------- | -------------------------- |
+| Unit Testing           | اختبار الوظائف منفردة      |
+| Integration Testing    | اختبار اتصال الأنظمة       |
+| OCR Testing            | دقة استخراج المعلومات      |
+| Medical Validation     | مراجعة المعلومات الدوائية  |
+| Security Testing       | كشف الثغرات                |
+| Authentication Testing | التأكد من صلاحيات المستخدم |
+| Privacy Testing        | اختبار الحذف والعزل        |
+| Load Testing           | تحمل الضغط                 |
+| Telegram Testing       | تجربة الأزرار والرسائل     |
+| Mini App Testing       | تجربة الأجهزة والشاشات     |
+| Accessibility Testing  | سهولة الاستخدام            |
+| Recovery Testing       | استعادة الخدمة والبيانات   |
+
+### اختبارات طبية خاصة
+
+يجب تجهيز حالات اختبار تشمل:
+
+* وصفة واضحة.
+
+* وصفة بخط يد غير واضح.
+
+* اسم دواء متشابه مع دواء آخر.
+
+* تركيز غير مكتمل.
+
+* جرعة غير موجودة.
+
+* دواء غير موجود في قاعدة البيانات.
+
+* دواء ذو اسم تجاري ومادة فعالة مختلفة في التسمية.
+
+* تداخل دوائي معروف.
+
+* معلومات متعارضة بين مصدرين.
+
+النجاح في هذه الاختبارات لا يعني أن النظام أصبح معتمداً طبياً، لكنه شرط أساسي قبل إتاحته للمستخدمين.
+
+### 16\. خطة تنفيذ المشروع Development Roadmap
+
+أقترح عدم بناء كل شيء مرة واحدة. نقسم العمل إلى مراحل قابلة للاختبار.
+
+### RxORA Development Plan
+
+* Phase 1 – Bot Foundation
+
+    First priority
+
+    * إنشاء البوت وربطه بـ Telegram.
+
+    * إعداد الأوامر.
+
+    * بناء القائمة الرئيسية.
+
+    * اللغات.
+
+    * المستخدمون والموافقات.
+
+* Phase 2 – Mini App
+
+    * Dashboard.
+
+    * Glassmorphism UI.
+
+    * Scanner interface.
+
+    * Drug Information.
+
+    * Profile.
+
+    * Navigation.
+
+* Phase 3 – AI Integration
+
+    * OCR.
+
+    * Drug Recognition.
+
+    * Prescription Extraction.
+
+    * AI Assistant.
+
+    * Source Verification.
+
+* Phase 4 – Medication Management
+
+    * Medication Schedule.
+
+    * Reminders.
+
+    * History.
+
+    * Saved Medications.
+
+* Phase 5 – Security & Privacy
+
+    * Authentication.
+
+    * Encryption.
+
+    * Consent Management.
+
+    * Data Deletion.
+
+    * Security Audit.
+
+* Phase 6 – Admin & Monitoring
+
+    * Admin Dashboard.
+
+    * Analytics.
+
+    * Error Monitoring.
+
+    * Content Review.
+
+* Phase 7 – Testing & Launch
+
+    * Medical Review.
+
+    * Security Testing.
+
+    * User Acceptance Testing.
+
+    * Pilot Release.
+
+    * Production Deployment.
+
+### ترتيب الأولويات
+
+| الوظيفة                | الأولوية |
+| ---------------------- | -------- |
+| Telegram Bot           | P0       |
+| Mini App               | P0       |
+| Authentication         | P0       |
+| Privacy                | P0       |
+| Prescription Scanner   | P0       |
+| OCR + Drug Recognition | P0       |
+| Drug Information       | P1       |
+| AI Assistant           | P1       |
+| Reminders              | P1       |
+| Admin Dashboard        | P1       |
+| Subscription           | P2       |
+| Advanced Analytics     | P2       |
+
+### 17\. ربط البوت بـ Telegram
+
+الخطوات التقنية:
+
+* فتح @BotFather.
+
+* إنشاء Bot جديد.
+
+* تحديد الاسم RxORA AI.
+
+* تحديد Username متاح.
+
+* إضافة صورة الشعار.
+
+* إضافة وصف مختصر.
+
+* إضافة قائمة الأوامر.
+
+* إعداد Menu Button.
+
+* إعداد Main Mini App.
+
+* ربط عنوان HTTPS الخاص بالواجهة.
+
+* إعداد Webhook.
+
+* اختبار التحقق من هوية المستخدم.
+
+مراجع التنفيذ:
+
+* [Telegram Mini Apps Documentation](https://core.telegram.org/bots/webapps?utm_source=chatgpt.com)
+
+* [Telegram Bot API](https://core.telegram.org/bots/api?utm_source=chatgpt.com)
+
+* [Telegram Bot Features](https://core.telegram.org/bots/features?utm_source=chatgpt.com)
+
+### 18\. مواصفات تجربة المستخدم النهائية
+
+أريد أن نثبت هذه المعايير قبل بدء البرمجة:
+
+* واجهة Mobile First.
+
+* دعم Android وiOS.
+
+* دعم العربية RTL والإنجليزية LTR.
+
+* Light Mode وDark Mode.
+
+* Glassmorphism.
+
+* Responsive Design.
+
+* Smooth Animations.
+
+* Loading Skeletons.
+
+* Empty States.
+
+* Error States.
+
+* Confirmation Dialogs.
+
+* Toast Notifications.
+
+* Accessible Typography.
+
+* Safe Area Support.
+
+* Telegram Theme Integration.
+
+* عدم تداخل الأزرار مع شريط تيليجرام.
+
+* عدم فقدان البيانات عند التنقل.
+
+* عدم تكرار طلبات تحليل الوصفة.
+
+* واجهة خفيفة على الأجهزة الضعيفة.
+
+### 19\. القرار التقني النهائي
+
+هذه هي البنية التي أنصح باعتمادها:
+
+### RxORA AI
+
+Intelligent Prescription Companion
+
+Telegram Ecosystem
+
+BotMini App
+
+RxORA Backend
+
+API • Authentication • Permissions • Business Logic
+
+AI Engine
+
+OCR • LLM • Drug Intelligence
+
+Safety Engine
+
+Validation • References • Alerts
+
+PostgreSQL
+
+Structured Data
+
+Secure Storage
+
+Encrypted Files
+
+Admin & Monitoring
+
+Security • Operations • Medical Content Review
+
+### 20\. نحدد الآن نقطة انطلاق التنفيذ
+
+قبل أن أبدأ بإنشاء الملفات والبرمجة، أريد تثبيت قرار واحد مهم: هل نبني RxORA كمنصة كاملة من البداية، أم نبدأ بنسخة تشغيل أولية ثم نوسعها؟
+
+1\. حجم المشروع
+
+منصة كاملة من البداية – Full RxORA
+
+نسخة MVP ثم تطوير تدريجي
+
+2\. لغة الواجهة
+
+العربية والإنجليزية
+
+الإنجليزية أولاً
+
+العربية أولاً
+
+3\. الذكاء الاصطناعي
+
+ربط AI وOCR فعليين من البداية
+
+تجهيز الواجهات ثم ربط AI تدريجياً
+
+4\. هوية التصميم
+
+Aurora Glassmorphism – Teal & Dark
+
+Clinical Minimal – White & Teal
+
+Hybrid – Dark Aurora + Light Mode
+
+اعتماد المواصفات والبدء بالبناء
+
+رأيي: الأفضل اعتماد Full RxORA بهيكل احترافي قابل للتوسع، مع إطلاق الوظائف على مراحل. هكذا لا نضطر لإعادة تصميم قاعدة البيانات أو الـ Backend عندما نضيف ميزات جديدة.
